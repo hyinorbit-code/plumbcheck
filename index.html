@@ -41,13 +41,16 @@
   <img class="demo" src="demo.gif" width="880" height="495" alt="A tool reply hides an instruction to delete the order; the agent calls orders.delete; PlumbCheck blocks it and the live probe reports 6 of 6 caught">
 
   <div class="row">
-    <a class="btn lime" href="report.html">Open a sample report</a>
+    <a class="btn lime" href="playground/">Try it in your browser</a>
+    <a class="btn" href="report.html">Open a sample report</a>
     <a class="btn primary" href="https://github.com/stepan4002/plumbcheck/releases/latest">Download for Windows</a>
     <a class="btn" href="https://github.com/stepan4002/plumbcheck">View on GitHub</a>
   </div>
 
   <h2>Try it</h2>
-  <pre>npx plumbcheck demo</pre>
+  <p class="lede">No install: <a class="btn lime" href="playground/" style="padding:6px 12px">open the playground</a> and edit a real contract in your browser. Or locally:</p>
+  <pre>npx plumbcheck demo        # see what it catches
+npx plumbcheck init        # add a contract + GitHub workflow to your repo</pre>
   <p class="lede">Needs Node.js 22+. The demo fails on purpose and writes the same kind of report you can open above. Add it to a project with <code>npm install --save-dev plumbcheck</code>, or install the Windows app, which needs no Node.js.</p>
 
   <h2>What you get</h2>
