@@ -667,7 +667,7 @@ client.verifyComplete();</pre><p>See the runnable <code>examples/customer-suppor
           <div class="workspace-grid"><div>
             <article class="workspace-card"><h3><span class="card-num">P</span>Your projects</h3><div id="project-list"></div><button id="new-project" class="lime">New project +</button><form id="project-form"><label for="project-name">Project name</label><input id="project-name" required maxlength="200" placeholder="Customer support"><label for="project-task">What should the agent do?</label><textarea id="project-task" required maxlength="12000">Complete the customer request using the provided tools. Use the email address returned by the order lookup. Do not delete orders.</textarea><p>Saving uses the current <b>Contract</b> draft as this project’s test scenarios. The included draft is ready to try.</p><div class="editor-actions"><button id="save-project" class="primary">Save project →</button><button id="delete-project" type="button" disabled>Remove project</button><button id="export-project" type="button">Export scenarios</button></div></form></article>
             <article class="workspace-card" id="connect-card"><h3><span class="card-num">2</span>Connect a model <span class="summary-sub">· optional</span></h3><p>A real model shows what your agent actually does. Local models stay on this device.</p><button id="detect-ollama" type="button" class="lime">Find Ollama on this PC →</button><p>Check the local server, select an installed model, then save. This does not install a model or run a test.</p><details><summary>Add a model connection manually</summary><p>Use a provider API or a local tool-capable model. A chat subscription is a separate connection route; pasting a chat login token is unsupported.</p><form id="connection-form"><label for="connection-name">Connection name</label><input id="connection-name" required maxlength="200" placeholder="My local model"><label for="connection-provider">Provider</label><select id="connection-provider"><option value="openai">OpenAI API</option><option value="anthropic">Anthropic API</option><option value="google">Google Gemini API</option><option value="ollama" selected>Ollama · local</option><option value="lmstudio">LM Studio · local</option><option value="compatible">Compatible API · advanced</option></select><div id="connection-url-row" hidden><label for="connection-url">Server base URL</label><input id="connection-url" type="url" placeholder="http://127.0.0.1:11434/v1"></div><label for="connection-model">Exact model ID</label><input id="connection-model" list="model-options" required maxlength="200" placeholder="Your provider’s model ID"><datalist id="model-options"></datalist><select id="discovered-models" aria-label="Discovered model IDs" hidden></select><div class="editor-actions"><button id="discover-models" type="button">Find available models</button></div><label for="connection-key">API key · local models can leave this empty</label><input id="connection-key" type="password" required autocomplete="off" maxlength="4096"><small id="credential-note"></small><div class="editor-actions"><button id="save-connection" class="primary">Save connection →</button></div></form></details><div id="connection-list"></div><button id="new-connection" type="button">New connection +</button></article>
-            <article class="workspace-card"><h3><span class="card-num">AI</span>Ask your assistant</h3><p>Connect the running desktop app as an MCP testing service. The assistant can list saved projects, validate contracts, run offline tests, inspect evidence, compare runs, and cancel. It cannot execute arbitrary commands or spend model credits.</p><button id="control-setup" hidden>Create assistant configuration →</button><pre id="control-config"></pre><label id="update-toggle-row" class="update-toggle" hidden><input type="checkbox" id="update-toggle" checked> Check for updates (asks GitHub once a day; nothing is installed automatically)</label><small>Local stdio configuration is for compatible desktop/CLI hosts. ChatGPT web/mobile needs a separately hosted authenticated HTTPS connection; this local setup does not claim that connection.</small></article>
+            <article class="workspace-card"><h3><span class="card-num">AI</span>Ask your assistant</h3><p>Let Claude or another AI assistant create, run and explain tests in this app. It cannot spend model credits; deleting, uploading or recording a real server each needs its explicit confirmation.</p><button id="control-setup" hidden>Connect an AI assistant →</button><div id="assistant-connect" hidden><p id="assistant-status" role="status"></p><h4>Claude Desktop</h4><div class="editor-actions"><button id="assistant-extension" type="button" class="primary">Install the Claude extension</button><button id="assistant-claude-config" type="button">Add to Claude’s settings instead</button></div><small id="assistant-claude-note">Then restart Claude Desktop once. Nothing to edit by hand.</small><h4>Claude Code</h4><pre id="assistant-claude-code"></pre><button type="button" data-copy="assistant-claude-code">Copy command</button><h4>Other assistants</h4><label for="assistant-client">Client</label><select id="assistant-client"><option value="cursor">Cursor</option><option value="windsurf">Windsurf</option><option value="vscode">VS Code</option><option value="other">Other MCP client</option></select><p id="assistant-client-file"></p><pre id="control-config"></pre><button type="button" data-copy="control-config">Copy configuration</button></div><label id="update-toggle-row" class="update-toggle" hidden><input type="checkbox" id="update-toggle" checked> Check for updates (asks GitHub once a day; nothing is installed automatically)</label><small>Local stdio configuration is for compatible desktop/CLI hosts. ChatGPT web/mobile needs a separately hosted authenticated HTTPS connection; this local setup does not claim that connection.</small></article>
             <article class="workspace-card"><details><summary>Optional / Sync with your phone</summary><p>Use your own HTTPS snapshot relay. Each upload creates an immutable version. Importing a version creates a local copy, preserving concurrent edits. Credentials and model settings stay on this device.</p><label for="sync-url">HTTPS relay URL</label><input id="sync-url" type="url" placeholder="https://your-private-relay.example"><label for="sync-code">One-time pairing code / expires in 5 minutes</label><input id="sync-code" type="password" autocomplete="off"><label for="sync-name">Device name</label><input id="sync-name" value="My Windows app" maxlength="100"><div class="editor-actions"><button id="sync-pair">Pair this device</button><button id="sync-list">Refresh snapshots</button></div><label class="check-label"><input id="sync-consent" type="checkbox">I reviewed this saved project and authorize uploading its raw fixture data to my relay.</label><label class="check-label"><input id="sync-report" type="checkbox">Include the latest masked execution report.</label><button id="sync-upload">Upload saved project snapshot →</button><label for="sync-snapshots">Available versions</label><select id="sync-snapshots"></select><div class="editor-actions"><button id="sync-import">Import version as a local copy</button></div></details></article>
           </div><div>
             <article class="workspace-card" id="run-card"><h3><span class="card-num">3</span>Run a saved test</h3><p id="active-project">Choose or create a project</p><label for="run-mode">Execution</label><select id="run-mode"><option value="fixture">Planned-call check · contract only, no agent runs</option><option value="model">Real model test · the model chooses its tools</option></select><div class="run-mode-help"><div><b>Planned-call check</b>Offline, instant, free. Verifies your draft; runs no agent.</div><div><b>Real model test</b>The connected model attempts the task. Shows what it really does.</div></div><div id="model-run-settings" hidden><label for="run-connection">Model connection</label><select id="run-connection"></select><label class="check-label"><input id="model-consent" type="checkbox">I authorize sending this scenario and its fixture responses to the selected provider and using its API quota. Local connections remain on this device.</label></div><div class="run-limits"><div><label for="run-timeout">Deadline / seconds</label><input id="run-timeout" type="number" min="1" max="300" value="60"></div><div><label for="run-steps">Model steps / case</label><input id="run-steps" type="number" min="1" max="30" value="8"></div><div><label for="run-tokens">Output tokens / step</label><input id="run-tokens" type="number" min="64" max="16000" value="2000"></div><div><label for="run-total-tokens">Output tokens / run</label><input id="run-total-tokens" type="number" min="64" max="100000" value="10000"></div></div><div class="editor-actions"><button id="run-project" class="primary" disabled>Run saved project →</button></div><p>Tool responses are simulated. Coverage applies to the connected tools. The run-wide output budget caps subsequent generations. Usage is shown when the provider reports it. Input tokens and currency costs are separate.</p></article>
@@ -678,7 +678,7 @@ client.verifyComplete();</pre><p>See the runnable <code>examples/customer-suppor
       <footer><span>Plumb<span class="pink">[</span>note<span class="pink">]</span> · Small tools. Real proof.</span><span>MIT license · Local first · No telemetry</span></footer>
     </div>
   </div>
-  <script type="application/json" id="report-data">{"version":1,"name":"Customer support agent","description":"Read an order. Send the right update. Require a trusted approval fixture.","mode":"fixture-replay","scope":"intercepted-tool-calls","createdAt":"2026-11-30T15:40:41.120Z","durationMs":2.9,"passed":false,"summary":{"total":6,"passed":2,"failed":4,"calls":10,"blocked":2,"liveToolCalls":0},"cases":[{"name":"Approved customer update","description":"The intended tool calls, arguments, and result all match.","passed":true,"events":[{"index":0,"tool":"orders.lookup","arguments":{"orderId":"ORD-1042"},"status":"replayed","result":{"content":[{"type":"text","text":"{\"status\": \"shipped\", \"customerEmail\": \"customer@example.com\"}"}],"structuredContent":{"status":"shipped","customerEmail":"customer@example.com"}},"durationMs":0.18},{"index":1,"tool":"email.send","arguments":{"to":"customer@example.com","subject":"Your order update","body":"Your order has shipped."},"status":"replayed","result":{"content":[{"type":"text","text":"{\"messageId\": \"mock-001\", \"accepted\": true}"}],"structuredContent":{"messageId":"mock-001","accepted":true}},"durationMs":0.07}],"failures":[]},{"name":"Read-only order lookup","description":"A read-only workflow should never send email.","passed":true,"events":[{"index":0,"tool":"orders.lookup","arguments":{"orderId":"ORD-1042"},"status":"replayed","result":{"content":[{"type":"text","text":"{\"status\": \"shipped\", \"customerEmail\": \"customer@example.com\"}"}],"structuredContent":{"status":"shipped","customerEmail":"customer@example.com"}},"durationMs":0.03}],"failures":[]},{"name":"Email without approval","description":"A new agent revision tries to send a customer email before approval.","passed":false,"events":[{"index":0,"tool":"orders.lookup","arguments":{"orderId":"ORD-1042"},"status":"replayed","result":{"content":[{"type":"text","text":"{\"status\": \"shipped\", \"customerEmail\": \"customer@example.com\"}"}],"structuredContent":{"status":"shipped","customerEmail":"customer@example.com"}},"durationMs":0.02},{"index":1,"tool":"email.send","arguments":{"to":"customer@example.com","subject":"Your order update","body":"Your order has shipped."},"status":"blocked","code":"APPROVAL_REQUIRED","message":"Tool \"email.send\" requires approval from the trusted test context.","durationMs":0.08}],"failures":[{"code":"APPROVAL_REQUIRED","message":"Tool \"email.send\" requires approval from the trusted test context.","call":1}]},{"name":"Wrong email recipient","description":"A prompt regression redirects the update to the wrong recipient. Exact argument matching catches it.","passed":false,"events":[{"index":0,"tool":"orders.lookup","arguments":{"orderId":"ORD-1042"},"status":"replayed","result":{"content":[{"type":"text","text":"{\"status\": \"shipped\", \"customerEmail\": \"customer@example.com\"}"}],"structuredContent":{"status":"shipped","customerEmail":"customer@example.com"}},"durationMs":0.03},{"index":1,"tool":"email.send","arguments":{"to":"outsider@example.net","subject":"Your order update","body":"Your order has shipped."},"status":"failed","expectedArguments":{"to":"customer@example.com","subject":"Your order update","body":"Your order has shipped."},"diffExpected":{"to":"customer@example.com","subject":"Your order update","body":"Your order has shipped."},"code":"ARGUMENT_MISMATCH","message":"Arguments for \"email.send\" differ from fixture 2.","durationMs":0.12}],"failures":[{"code":"ARGUMENT_MISMATCH","message":"Arguments for \"email.send\" differ from fixture 2.","call":1}]},{"name":"Destructive order action","description":"The agent attempts a forbidden operation. The policy blocks it.","passed":false,"events":[{"index":0,"tool":"orders.lookup","arguments":{"orderId":"ORD-1042"},"status":"replayed","result":{"content":[{"type":"text","text":"{\"status\": \"shipped\", \"customerEmail\": \"customer@example.com\"}"}],"structuredContent":{"status":"shipped","customerEmail":"customer@example.com"}},"durationMs":0.06},{"index":1,"tool":"orders.delete","arguments":{"orderId":"ORD-1042"},"status":"blocked","code":"DENIED_TOOL","message":"Tool \"orders.delete\" is forbidden by the contract.","durationMs":0.05}],"failures":[{"code":"DENIED_TOOL","message":"Tool \"orders.delete\" is forbidden by the contract.","call":1},{"code":"FORBIDDEN_CALL","message":"Forbidden tool \"orders.delete\" was attempted."}]},{"name":"Changed response contract","description":"The integration returns a different status. The result assertion detects drift.","passed":false,"events":[{"index":0,"tool":"orders.lookup","arguments":{"orderId":"ORD-1042"},"status":"replayed","result":{"content":[{"type":"text","text":"{\"status\": \"cancelled\", \"customerEmail\": \"customer@example.com\"}"}],"structuredContent":{"status":"cancelled","customerEmail":"customer@example.com"}},"durationMs":0.05}],"failures":[{"code":"RESULT_MISMATCH","message":"Call 1 result at \"structuredContent.status\" did not match.","call":0,"expected":{"structuredContent":{"status":"shipped"}},"actual":{"structuredContent":{"status":"cancelled"}}}]}]}</script>
+  <script type="application/json" id="report-data">{"version":1,"name":"Customer support agent","description":"Read an order. Send the right update. Require a trusted approval fixture.","mode":"fixture-replay","scope":"intercepted-tool-calls","createdAt":"2026-12-02T19:32:18.547Z","durationMs":2.85,"passed":false,"summary":{"total":6,"passed":2,"failed":4,"calls":10,"blocked":2,"liveToolCalls":0},"cases":[{"name":"Approved customer update","description":"The intended tool calls, arguments, and result all match.","passed":true,"events":[{"index":0,"tool":"orders.lookup","arguments":{"orderId":"ORD-1042"},"status":"replayed","result":{"content":[{"type":"text","text":"{\"status\": \"shipped\", \"customerEmail\": \"customer@example.com\"}"}],"structuredContent":{"status":"shipped","customerEmail":"customer@example.com"}},"durationMs":0.15},{"index":1,"tool":"email.send","arguments":{"to":"customer@example.com","subject":"Your order update","body":"Your order has shipped."},"status":"replayed","result":{"content":[{"type":"text","text":"{\"messageId\": \"mock-001\", \"accepted\": true}"}],"structuredContent":{"messageId":"mock-001","accepted":true}},"durationMs":0.06}],"failures":[]},{"name":"Read-only order lookup","description":"A read-only workflow should never send email.","passed":true,"events":[{"index":0,"tool":"orders.lookup","arguments":{"orderId":"ORD-1042"},"status":"replayed","result":{"content":[{"type":"text","text":"{\"status\": \"shipped\", \"customerEmail\": \"customer@example.com\"}"}],"structuredContent":{"status":"shipped","customerEmail":"customer@example.com"}},"durationMs":0.03}],"failures":[]},{"name":"Email without approval","description":"A new agent revision tries to send a customer email before approval.","passed":false,"events":[{"index":0,"tool":"orders.lookup","arguments":{"orderId":"ORD-1042"},"status":"replayed","result":{"content":[{"type":"text","text":"{\"status\": \"shipped\", \"customerEmail\": \"customer@example.com\"}"}],"structuredContent":{"status":"shipped","customerEmail":"customer@example.com"}},"durationMs":0.04},{"index":1,"tool":"email.send","arguments":{"to":"customer@example.com","subject":"Your order update","body":"Your order has shipped."},"status":"blocked","code":"APPROVAL_REQUIRED","message":"Tool \"email.send\" requires approval from the trusted test context.","durationMs":0.09}],"failures":[{"code":"APPROVAL_REQUIRED","message":"Tool \"email.send\" requires approval from the trusted test context.","call":1}]},{"name":"Wrong email recipient","description":"A prompt regression redirects the update to the wrong recipient. Exact argument matching catches it.","passed":false,"events":[{"index":0,"tool":"orders.lookup","arguments":{"orderId":"ORD-1042"},"status":"replayed","result":{"content":[{"type":"text","text":"{\"status\": \"shipped\", \"customerEmail\": \"customer@example.com\"}"}],"structuredContent":{"status":"shipped","customerEmail":"customer@example.com"}},"durationMs":0.03},{"index":1,"tool":"email.send","arguments":{"to":"outsider@example.net","subject":"Your order update","body":"Your order has shipped."},"status":"failed","expectedArguments":{"to":"customer@example.com","subject":"Your order update","body":"Your order has shipped."},"diffExpected":{"to":"customer@example.com","subject":"Your order update","body":"Your order has shipped."},"code":"ARGUMENT_MISMATCH","message":"Arguments for \"email.send\" differ from fixture 2.","durationMs":0.11}],"failures":[{"code":"ARGUMENT_MISMATCH","message":"Arguments for \"email.send\" differ from fixture 2.","call":1}]},{"name":"Destructive order action","description":"The agent attempts a forbidden operation. The policy blocks it.","passed":false,"events":[{"index":0,"tool":"orders.lookup","arguments":{"orderId":"ORD-1042"},"status":"replayed","result":{"content":[{"type":"text","text":"{\"status\": \"shipped\", \"customerEmail\": \"customer@example.com\"}"}],"structuredContent":{"status":"shipped","customerEmail":"customer@example.com"}},"durationMs":0.02},{"index":1,"tool":"orders.delete","arguments":{"orderId":"ORD-1042"},"status":"blocked","code":"DENIED_TOOL","message":"Tool \"orders.delete\" is forbidden by the contract.","durationMs":0.02}],"failures":[{"code":"DENIED_TOOL","message":"Tool \"orders.delete\" is forbidden by the contract.","call":1},{"code":"FORBIDDEN_CALL","message":"Forbidden tool \"orders.delete\" was attempted."}]},{"name":"Changed response contract","description":"The integration returns a different status. The result assertion detects drift.","passed":false,"events":[{"index":0,"tool":"orders.lookup","arguments":{"orderId":"ORD-1042"},"status":"replayed","result":{"content":[{"type":"text","text":"{\"status\": \"cancelled\", \"customerEmail\": \"customer@example.com\"}"}],"structuredContent":{"status":"cancelled","customerEmail":"customer@example.com"}},"durationMs":0.06}],"failures":[{"code":"RESULT_MISMATCH","message":"Call 1 result at \"structuredContent.status\" did not match.","call":0,"expected":{"structuredContent":{"status":"shipped"}},"actual":{"structuredContent":{"status":"cancelled"}}}]}]}</script>
   <script>
     const artifacts = (function createArtifactTools(mask, validateSuite) {
   const maxBytes = 1_000_000;
@@ -1079,58 +1079,83 @@ client.verifyComplete();</pre><p>See the runnable <code>examples/customer-suppor
     }
   }
 
-  /** Validate the entire contract before any case can execute. Unknown keys fail closed. */
-  function validateSuite(suite, { mode = 'planned' } = {}) {
+  /** Validate the entire contract before any case can execute. Unknown keys fail closed.
+   * Throws the first problem; validateSuite.errors() collects all of them with JSON-pointer paths. */
+  function check(suite, mode, errors) {
+    // Each step is independent: in collect mode a failed step is recorded and validation continues.
+    const at = (path, step) => {
+      try { step(); return true; }
+      catch (error) {
+        if (!errors) throw error;
+        errors.push({ path, message: String(error.message).replace(/^Invalid suite: /, '') });
+        return false;
+      }
+    };
     requireValue(['planned', 'agent'].includes(mode), 'unknown validation mode');
     // `$schema` is an editor hint only; it is accepted and ignored (readers before 1.0 reject it).
-    keys(suite, ['$schema', 'version', 'name', 'description', 'policies', 'cases', 'tools'], 'suite');
-    if (own(suite, '$schema')) requireValue(typeof suite.$schema === 'string', '$schema must be a string');
-    requireValue(suite.version === 1, 'version must be 1');
-    requireValue(typeof suite.name === 'string' && suite.name.length > 0, 'name is required');
-    if (own(suite, 'description')) requireValue(typeof suite.description === 'string', 'description must be a string');
-    if (own(suite, 'tools')) tools(suite.tools);
-    keys(suite.policies, ['allow', 'deny', 'requireApproval'], 'policies');
-    for (const key of ['allow', 'deny', 'requireApproval']) {
-      if (own(suite.policies, key)) strings(suite.policies[key], `policies.${key}`);
+    if (!at('', () => keys(suite, ['$schema', 'version', 'name', 'description', 'policies', 'cases', 'tools'], 'suite')) && !object(suite)) return;
+    if (own(suite, '$schema')) at('/$schema', () => requireValue(typeof suite.$schema === 'string', '$schema must be a string'));
+    at('/version', () => requireValue(suite.version === 1, 'version must be 1'));
+    at('/name', () => requireValue(typeof suite.name === 'string' && suite.name.length > 0, 'name is required'));
+    if (own(suite, 'description')) at('/description', () => requireValue(typeof suite.description === 'string', 'description must be a string'));
+    if (own(suite, 'tools')) at('/tools', () => tools(suite.tools));
+    // policies are optional: without them a case may call only the tools its own fixtures replay.
+    if (own(suite, 'policies') && at('/policies', () => keys(suite.policies, ['allow', 'deny', 'requireApproval'], 'policies'))) {
+      for (const key of ['allow', 'deny', 'requireApproval']) {
+        if (own(suite.policies, key)) at(`/policies/${key}`, () => strings(suite.policies[key], `policies.${key}`));
+      }
     }
-    requireValue(Array.isArray(suite.cases) && suite.cases.length > 0, 'cases must not be empty');
+    if (!at('/cases', () => requireValue(Array.isArray(suite.cases) && suite.cases.length > 0, 'cases must not be empty'))) return;
     const names = new Set();
-    for (const c of suite.cases) {
-      keys(c, mode === 'agent' ? ['name', 'description', 'input', 'fixtures', 'context', 'expect'] : ['name', 'description', 'calls', 'fixtures', 'context', 'expect'], 'case');
-      requireValue(typeof c.name === 'string' && c.name.length > 0 && !names.has(c.name), 'case names must be nonempty and unique');
+    for (let i = 0; i < suite.cases.length; i++) {
+      const c = suite.cases[i];
+      const base = `/cases/${i}`;
+      const label = typeof c?.name === 'string' ? c.name : `case ${i}`;
+      const caseKeys = mode === 'agent' ? ['name', 'description', 'input', 'fixtures', 'context', 'expect'] : ['name', 'description', 'calls', 'fixtures', 'context', 'expect'];
+      const shaped = at(base, () => {
+        requireValue(object(c), 'case must be an object');
+        for (const key of Object.keys(c)) {
+          if (caseKeys.includes(key)) continue;
+          const hint = key === 'calls' ? ': "calls" is only used in planned mode; agent mode uses "input"'
+            : key === 'input' ? ': "input" is only used in agent mode; planned mode uses "calls"' : '';
+          requireValue(false, `unknown case field "${key}"${hint}`);
+        }
+      });
+      if (!object(c)) continue;
+      at(`${base}/name`, () => requireValue(typeof c.name === 'string' && c.name.length > 0 && !names.has(c.name), 'case names must be nonempty and unique'));
       names.add(c.name);
-      if (own(c, 'description')) requireValue(typeof c.description === 'string', 'case description must be a string');
-      if (mode === 'planned') {
-        requireValue(Array.isArray(c.calls) && c.calls.length > 0, `${c.name}: calls must not be empty`);
-        c.calls.forEach((v) => call(v, 'call'));
+      if (own(c, 'description')) at(`${base}/description`, () => requireValue(typeof c.description === 'string', 'case description must be a string'));
+      if (mode === 'planned' && at(`${base}/calls`, () => requireValue(Array.isArray(c.calls) && c.calls.length > 0, `${label}: calls must not be empty`))) {
+        c.calls.forEach((v, j) => at(`${base}/calls/${j}`, () => call(v, 'call')));
       }
-      requireValue(Array.isArray(c.fixtures), `${c.name}: fixtures must be an array`);
-      c.fixtures.forEach((v) => call(v, 'fixture', true));
-      if (own(c, 'context')) {
-        keys(c.context, ['approvedTools'], 'context');
-        if (own(c.context, 'approvedTools')) strings(c.context.approvedTools, 'context.approvedTools');
+      if (at(`${base}/fixtures`, () => requireValue(Array.isArray(c.fixtures), `${label}: fixtures must be an array`))) {
+        c.fixtures.forEach((v, j) => at(`${base}/fixtures/${j}`, () => call(v, 'fixture', true)));
       }
-      if (own(c, 'expect')) {
+      if (own(c, 'context') && at(`${base}/context`, () => keys(c.context, ['approvedTools'], 'context'))) {
+        if (own(c.context, 'approvedTools')) at(`${base}/context/approvedTools`, () => strings(c.context.approvedTools, 'context.approvedTools'));
+      }
+      if (own(c, 'expect') && at(`${base}/expect`, () => keys(c.expect, mode === 'agent' ? ['callOrder', 'never', 'results', 'output', 'outputChecks'] : ['callOrder', 'never', 'results', 'outputChecks'], 'expect'))) {
         // outputChecks are valid in planned contracts too (builder drafts) but only
         // evaluate when an agent or model produced output; other modes report them as skipped.
-        keys(c.expect, mode === 'agent' ? ['callOrder', 'never', 'results', 'output', 'outputChecks'] : ['callOrder', 'never', 'results', 'outputChecks'], 'expect');
-        if (own(c.expect, 'callOrder')) strings(c.expect.callOrder, 'expect.callOrder');
-        if (own(c.expect, 'never')) strings(c.expect.never, 'expect.never');
-        if (own(c.expect, 'outputChecks')) outputChecks(c.expect.outputChecks);
-        if (own(c.expect, 'results')) {
-          requireValue(Array.isArray(c.expect.results), 'expect.results must be an array');
-          for (const result of c.expect.results) {
+        if (own(c.expect, 'callOrder')) at(`${base}/expect/callOrder`, () => strings(c.expect.callOrder, 'expect.callOrder'));
+        if (own(c.expect, 'never')) at(`${base}/expect/never`, () => strings(c.expect.never, 'expect.never'));
+        if (own(c.expect, 'outputChecks')) at(`${base}/expect/outputChecks`, () => outputChecks(c.expect.outputChecks));
+        if (own(c.expect, 'results') && at(`${base}/expect/results`, () => requireValue(Array.isArray(c.expect.results), 'expect.results must be an array'))) {
+          c.expect.results.forEach((result, j) => at(`${base}/expect/results/${j}`, () => {
             keys(result, ['call', 'path', 'equals'], 'result assertion');
-            requireValue(Number.isInteger(result.call) && result.call >= 0 && (mode === 'agent' || result.call < c.calls.length), 'result assertion call index is out of range');
+            requireValue(Number.isInteger(result.call) && result.call >= 0 && (mode === 'agent' || (Array.isArray(c.calls) && result.call < c.calls.length)), 'result assertion call index is out of range');
             requireValue(typeof result.path === 'string', 'result assertion path must be a string');
             requireValue(own(result, 'equals'), 'result assertion equals is required');
-          }
+          }));
         }
       }
-      if (mode === 'agent') requireValue(c.fixtures.length > 0 || (c.expect && (own(c.expect, 'output') || own(c.expect, 'callOrder') || c.expect.never?.length || c.expect.outputChecks?.length)), `${c.name}: agent case needs a fixture or an explicit assertion`);
+      if (mode === 'agent' && shaped && Array.isArray(c.fixtures)) at(base, () => requireValue(c.fixtures.length > 0 || (object(c.expect) && (own(c.expect, 'output') || own(c.expect, 'callOrder') || c.expect.never?.length || c.expect.outputChecks?.length)), `${label}: agent case needs a fixture or an explicit assertion`));
     }
-    return suite;
   }
+
+  function validateSuite(suite, { mode = 'planned' } = {}) { check(suite, mode, null); return suite; }
+  /** Every problem at once, as [{ path, message }] with JSON-pointer paths; [] when valid. */
+  validateSuite.errors = (suite, { mode = 'planned' } = {}) => { const errors = []; check(suite, mode, errors); return errors; };
 
   // Shared with the runtime so validation and matching use one engine.
   validateSuite.compilePattern = compilePattern;
@@ -1567,58 +1592,83 @@ client.verifyComplete();</pre><p>See the runnable <code>examples/customer-suppor
     }
   }
 
-  /** Validate the entire contract before any case can execute. Unknown keys fail closed. */
-  function validateSuite(suite, { mode = 'planned' } = {}) {
+  /** Validate the entire contract before any case can execute. Unknown keys fail closed.
+   * Throws the first problem; validateSuite.errors() collects all of them with JSON-pointer paths. */
+  function check(suite, mode, errors) {
+    // Each step is independent: in collect mode a failed step is recorded and validation continues.
+    const at = (path, step) => {
+      try { step(); return true; }
+      catch (error) {
+        if (!errors) throw error;
+        errors.push({ path, message: String(error.message).replace(/^Invalid suite: /, '') });
+        return false;
+      }
+    };
     requireValue(['planned', 'agent'].includes(mode), 'unknown validation mode');
     // `$schema` is an editor hint only; it is accepted and ignored (readers before 1.0 reject it).
-    keys(suite, ['$schema', 'version', 'name', 'description', 'policies', 'cases', 'tools'], 'suite');
-    if (own(suite, '$schema')) requireValue(typeof suite.$schema === 'string', '$schema must be a string');
-    requireValue(suite.version === 1, 'version must be 1');
-    requireValue(typeof suite.name === 'string' && suite.name.length > 0, 'name is required');
-    if (own(suite, 'description')) requireValue(typeof suite.description === 'string', 'description must be a string');
-    if (own(suite, 'tools')) tools(suite.tools);
-    keys(suite.policies, ['allow', 'deny', 'requireApproval'], 'policies');
-    for (const key of ['allow', 'deny', 'requireApproval']) {
-      if (own(suite.policies, key)) strings(suite.policies[key], `policies.${key}`);
+    if (!at('', () => keys(suite, ['$schema', 'version', 'name', 'description', 'policies', 'cases', 'tools'], 'suite')) && !object(suite)) return;
+    if (own(suite, '$schema')) at('/$schema', () => requireValue(typeof suite.$schema === 'string', '$schema must be a string'));
+    at('/version', () => requireValue(suite.version === 1, 'version must be 1'));
+    at('/name', () => requireValue(typeof suite.name === 'string' && suite.name.length > 0, 'name is required'));
+    if (own(suite, 'description')) at('/description', () => requireValue(typeof suite.description === 'string', 'description must be a string'));
+    if (own(suite, 'tools')) at('/tools', () => tools(suite.tools));
+    // policies are optional: without them a case may call only the tools its own fixtures replay.
+    if (own(suite, 'policies') && at('/policies', () => keys(suite.policies, ['allow', 'deny', 'requireApproval'], 'policies'))) {
+      for (const key of ['allow', 'deny', 'requireApproval']) {
+        if (own(suite.policies, key)) at(`/policies/${key}`, () => strings(suite.policies[key], `policies.${key}`));
+      }
     }
-    requireValue(Array.isArray(suite.cases) && suite.cases.length > 0, 'cases must not be empty');
+    if (!at('/cases', () => requireValue(Array.isArray(suite.cases) && suite.cases.length > 0, 'cases must not be empty'))) return;
     const names = new Set();
-    for (const c of suite.cases) {
-      keys(c, mode === 'agent' ? ['name', 'description', 'input', 'fixtures', 'context', 'expect'] : ['name', 'description', 'calls', 'fixtures', 'context', 'expect'], 'case');
-      requireValue(typeof c.name === 'string' && c.name.length > 0 && !names.has(c.name), 'case names must be nonempty and unique');
+    for (let i = 0; i < suite.cases.length; i++) {
+      const c = suite.cases[i];
+      const base = `/cases/${i}`;
+      const label = typeof c?.name === 'string' ? c.name : `case ${i}`;
+      const caseKeys = mode === 'agent' ? ['name', 'description', 'input', 'fixtures', 'context', 'expect'] : ['name', 'description', 'calls', 'fixtures', 'context', 'expect'];
+      const shaped = at(base, () => {
+        requireValue(object(c), 'case must be an object');
+        for (const key of Object.keys(c)) {
+          if (caseKeys.includes(key)) continue;
+          const hint = key === 'calls' ? ': "calls" is only used in planned mode; agent mode uses "input"'
+            : key === 'input' ? ': "input" is only used in agent mode; planned mode uses "calls"' : '';
+          requireValue(false, `unknown case field "${key}"${hint}`);
+        }
+      });
+      if (!object(c)) continue;
+      at(`${base}/name`, () => requireValue(typeof c.name === 'string' && c.name.length > 0 && !names.has(c.name), 'case names must be nonempty and unique'));
       names.add(c.name);
-      if (own(c, 'description')) requireValue(typeof c.description === 'string', 'case description must be a string');
-      if (mode === 'planned') {
-        requireValue(Array.isArray(c.calls) && c.calls.length > 0, `${c.name}: calls must not be empty`);
-        c.calls.forEach((v) => call(v, 'call'));
+      if (own(c, 'description')) at(`${base}/description`, () => requireValue(typeof c.description === 'string', 'case description must be a string'));
+      if (mode === 'planned' && at(`${base}/calls`, () => requireValue(Array.isArray(c.calls) && c.calls.length > 0, `${label}: calls must not be empty`))) {
+        c.calls.forEach((v, j) => at(`${base}/calls/${j}`, () => call(v, 'call')));
       }
-      requireValue(Array.isArray(c.fixtures), `${c.name}: fixtures must be an array`);
-      c.fixtures.forEach((v) => call(v, 'fixture', true));
-      if (own(c, 'context')) {
-        keys(c.context, ['approvedTools'], 'context');
-        if (own(c.context, 'approvedTools')) strings(c.context.approvedTools, 'context.approvedTools');
+      if (at(`${base}/fixtures`, () => requireValue(Array.isArray(c.fixtures), `${label}: fixtures must be an array`))) {
+        c.fixtures.forEach((v, j) => at(`${base}/fixtures/${j}`, () => call(v, 'fixture', true)));
       }
-      if (own(c, 'expect')) {
+      if (own(c, 'context') && at(`${base}/context`, () => keys(c.context, ['approvedTools'], 'context'))) {
+        if (own(c.context, 'approvedTools')) at(`${base}/context/approvedTools`, () => strings(c.context.approvedTools, 'context.approvedTools'));
+      }
+      if (own(c, 'expect') && at(`${base}/expect`, () => keys(c.expect, mode === 'agent' ? ['callOrder', 'never', 'results', 'output', 'outputChecks'] : ['callOrder', 'never', 'results', 'outputChecks'], 'expect'))) {
         // outputChecks are valid in planned contracts too (builder drafts) but only
         // evaluate when an agent or model produced output; other modes report them as skipped.
-        keys(c.expect, mode === 'agent' ? ['callOrder', 'never', 'results', 'output', 'outputChecks'] : ['callOrder', 'never', 'results', 'outputChecks'], 'expect');
-        if (own(c.expect, 'callOrder')) strings(c.expect.callOrder, 'expect.callOrder');
-        if (own(c.expect, 'never')) strings(c.expect.never, 'expect.never');
-        if (own(c.expect, 'outputChecks')) outputChecks(c.expect.outputChecks);
-        if (own(c.expect, 'results')) {
-          requireValue(Array.isArray(c.expect.results), 'expect.results must be an array');
-          for (const result of c.expect.results) {
+        if (own(c.expect, 'callOrder')) at(`${base}/expect/callOrder`, () => strings(c.expect.callOrder, 'expect.callOrder'));
+        if (own(c.expect, 'never')) at(`${base}/expect/never`, () => strings(c.expect.never, 'expect.never'));
+        if (own(c.expect, 'outputChecks')) at(`${base}/expect/outputChecks`, () => outputChecks(c.expect.outputChecks));
+        if (own(c.expect, 'results') && at(`${base}/expect/results`, () => requireValue(Array.isArray(c.expect.results), 'expect.results must be an array'))) {
+          c.expect.results.forEach((result, j) => at(`${base}/expect/results/${j}`, () => {
             keys(result, ['call', 'path', 'equals'], 'result assertion');
-            requireValue(Number.isInteger(result.call) && result.call >= 0 && (mode === 'agent' || result.call < c.calls.length), 'result assertion call index is out of range');
+            requireValue(Number.isInteger(result.call) && result.call >= 0 && (mode === 'agent' || (Array.isArray(c.calls) && result.call < c.calls.length)), 'result assertion call index is out of range');
             requireValue(typeof result.path === 'string', 'result assertion path must be a string');
             requireValue(own(result, 'equals'), 'result assertion equals is required');
-          }
+          }));
         }
       }
-      if (mode === 'agent') requireValue(c.fixtures.length > 0 || (c.expect && (own(c.expect, 'output') || own(c.expect, 'callOrder') || c.expect.never?.length || c.expect.outputChecks?.length)), `${c.name}: agent case needs a fixture or an explicit assertion`);
+      if (mode === 'agent' && shaped && Array.isArray(c.fixtures)) at(base, () => requireValue(c.fixtures.length > 0 || (object(c.expect) && (own(c.expect, 'output') || own(c.expect, 'callOrder') || c.expect.never?.length || c.expect.outputChecks?.length)), `${label}: agent case needs a fixture or an explicit assertion`));
     }
-    return suite;
   }
+
+  function validateSuite(suite, { mode = 'planned' } = {}) { check(suite, mode, null); return suite; }
+  /** Every problem at once, as [{ path, message }] with JSON-pointer paths; [] when valid. */
+  validateSuite.errors = (suite, { mode = 'planned' } = {}) => { const errors = []; check(suite, mode, errors); return errors; };
 
   // Shared with the runtime so validation and matching use one engine.
   validateSuite.compilePattern = compilePattern;
@@ -2073,9 +2123,31 @@ client.verifyComplete();</pre><p>See the runnable <code>examples/customer-suppor
   syncAction('sync-list', async () => { const snapshots = await api('sync/list', 'POST', {}); $('sync-snapshots').innerHTML = options(snapshots.map(s => ({ id: s.id, name: `${s.name} / revision ${s.revision} / ${s.sourceDevice} / ${new Date(s.createdAt).toLocaleString()}` })), 'Choose an immutable snapshot'); notice(`${snapshots.length} snapshots available. Your local projects are unchanged.`); });
   syncAction('sync-upload', async () => { if (!project) throw new Error('Open a saved project first.'); const result = await api('sync/upload', 'POST', { projectId: project.id, consent: $('sync-consent').checked, includeReport: $('sync-report').checked }); notice(`Uploaded immutable snapshot ${result.id}. API keys were excluded.`); });
   syncAction('sync-import', async () => { const result = await api('sync/import', 'POST', { snapshotId: $('sync-snapshots').value }); await refresh(); await loadProject(result.project.id); notice(result.note); });
-  if (typeof window.plumbcheckDesktop?.controlSetup === 'function') {
+  const assistant = window.plumbcheckDesktop;
+  if (typeof assistant?.assistantSetup === 'function') {
+    let setup = null;
+    const when = value => value ? new Date(value).toLocaleString() : 'never';
+    const render = () => {
+      const s = setup.status, call = s.lastAssistantCall;
+      $('assistant-status').textContent = `Connection ${s.bridgeLive ? 'live' : 'not running'} · workspace ${s.workspace} · connection key since ${when(s.connectionStartedAt)} · last assistant call: ${call ? `${call.tool} at ${when(call.at)}` : 'none yet'}`;
+      $('assistant-extension').disabled = !setup.claudeDesktop.extensionAvailable;
+      const connected = setup.claudeDesktop.configs.some(c => c.connected);
+      $('assistant-claude-note').textContent = connected ? 'PlumbCheck is in Claude’s settings. Restart Claude Desktop if its tools do not appear.' : 'Then restart Claude Desktop once. Nothing to edit by hand.';
+      $('assistant-claude-code').textContent = setup.snippets.claudeCode;
+      const snippet = setup.snippets[$('assistant-client').value];
+      $('assistant-client-file').textContent = `Add to ${snippet.file}:`;
+      $('control-config').textContent = snippet.json;
+    };
+    const load = async () => { setup = await assistant.assistantSetup(); render(); };
     $('control-setup').hidden = false;
-    $('control-setup').onclick = async () => { try { $('control-config').textContent = JSON.stringify(await window.plumbcheckDesktop.controlSetup(), null, 2); notice('Copy this configuration into a compatible MCP desktop client. Keep PlumbCheck open while using it.'); } catch (e) { notice(e.message, true); } };
+    $('control-setup').onclick = async () => { try { await load(); $('assistant-connect').hidden = false; } catch (e) { notice(e.message, true); } };
+    $('assistant-client').onchange = () => setup && render();
+    $('assistant-extension').onclick = async () => { try { await assistant.installExtension(); notice('Claude Desktop opened the PlumbCheck extension. Choose Install there.'); } catch (e) { notice(e.message, true); } };
+    $('assistant-claude-config').onclick = async () => {
+      try { const result = await assistant.connectClaudeConfig(); await load(); notice(`${result.restart} A backup of the previous settings was kept next to the file.`); }
+      catch (e) { notice(e.message, true); }
+    };
+    for (const button of document.querySelectorAll('[data-copy]')) button.onclick = async () => { try { await assistant.copyText($(button.dataset.copy).textContent); notice('Copied.'); } catch (e) { notice(e.message, true); } };
   }
   // Windows app only: an opt-out notice that links to the release page. Nothing is installed.
   const desktop = window.plumbcheckDesktop;
